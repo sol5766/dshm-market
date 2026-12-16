@@ -1,0 +1,50 @@
+{
+  "name": "dshm-exclusive",
+  "label": {
+    "zh": "DSHM 专属插件",
+    "en": "DSHM Exclusive"
+  },
+  "url": "https://github.com/sol5766/dshm-market",
+  "updated": "2026-12-16",
+  "count": 2,
+  "categories": {
+    "theme": {
+      "zh": "主题与外观",
+      "en": "Themes & Appearance"
+    },
+    "fun": {
+      "zh": "娱乐",
+      "en": "Just for Fun"
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-official-brand",
+      "owner": "sol5766",
+      "url": "https://github.com/sol5766/origin_dshm",
+      "category": "theme",
+      "description": {
+        "zh": "还原上游 dsh 官方品牌面：把 DSHM 品牌垫片替换掉的品牌标、字标、会话 Hero、文档标题与页面图标恢复为官方原版。仅限 DSHM 用户安装；其他 dsh 端形态效果未知，请勿安装。",
+        "en": "Restores the upstream dsh official brand surface in DSHM: the logo, wordmark, conversation hero, document title and page icons replaced by the DSHM brand shim return to the official originals. For DSHM users only; do not install on other dsh builds."
+      },
+      "npm": null,
+      "version": "1.0.0",
+      "install": "dsh plugin --profile web add github:sol5766/origin_dshm",
+      "added": "2026-12-16"
+    },
+    {
+      "name": "dsh-hachimi",
+      "owner": "sol5766",
+      "url": "https://github.com/sol5766/dsh-hachimi",
+      "category": "fun",
+      "description": {
+        "zh": "DSHM 桌面猫咪桌宠插件：Agent 敲键盘、跑工具时抬爪甩尾，支持 /hachimi 命令与工具主动互动。复用 DSHM 内置桌宠透明浮窗通道（PetAbility / PetWeb / petBridge），只在本地内存维护状态，不联网。",
+        "en": "A desktop cat pet for DSHM: it raises a paw and wags its tail while the agent types or runs tools, with a /hachimi command and a tool for interaction. It runs in DSHM's built-in transparent pet window channel (PetAbility / PetWeb / petBridge) and keeps state in memory only — no network."
+      },
+      "npm": null,
+      "version": "0.1.1",
+      "install": "dsh plugin --profile web add github:sol5766/dsh-hachimi",
+      "added": "2026-12-16"
+    }
+  ]
+}

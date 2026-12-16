@@ -1,0 +1,13 @@
+{
+  "catalogs": [
+    {
+      "id": "dshm-exclusive",
+      "label": {
+        "zh": "DSHM 专属插件",
+        "en": "DSHM Exclusive"
+      },
+      "url": "https://cdn.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json"
+    }
+  ],
+  "publicCatalog": true
+}
