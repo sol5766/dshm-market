@@ -5,8 +5,8 @@
     "en": "DSHM Exclusive"
   },
   "url": "https://github.com/sol5766/dshm-market",
-  "updated": "2026-12-16",
-  "count": 2,
+  "updated": "2026-12-18",
+  "count": 3,
   "categories": {
     "theme": {
       "zh": "主题与外观",
@@ -28,7 +28,7 @@
         "en": "Restores the upstream dsh official brand surface in DSHM: the logo, wordmark, conversation hero, document title and page icons replaced by the DSHM brand shim return to the official originals. For DSHM users only; do not install on other dsh builds."
       },
       "npm": null,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "install": "dsh plugin --profile web add github:sol5766/origin_dshm",
       "added": "2026-12-16"
     },
@@ -45,6 +45,20 @@
       "version": "0.1.1",
       "install": "dsh plugin --profile web add github:sol5766/dsh-hachimi",
       "added": "2026-12-16"
+    },
+    {
+      "name": "dshm-pet",
+      "owner": "sol5766",
+      "url": "https://github.com/sol5766/dshm-pet",
+      "category": "fun",
+      "description": {
+        "zh": "DSHM 专属桌宠插件：基于 dsh-pet 的蓝色大肥鱼，开箱适配 DSHM 原生浮窗与 DSH 页面，设置切换显示位置无需重启。请先卸载旧 dsh-pet 插件再安装；仅限 DSHM。",
+        "en": "A DSHM-exclusive desktop pet based on dsh-pet: out-of-the-box support for DSHM's native pet window and the DSH page, with no restart needed when switching display targets. Uninstall the old dsh-pet plugin first; DSHM only."
+      },
+      "npm": null,
+      "version": "0.4.14-dshm.1",
+      "install": "dsh plugin --profile web add github:sol5766/dshm-pet",
+      "added": "2026-12-18"
     }
   ]
 }

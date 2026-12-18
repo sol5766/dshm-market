@@ -10,12 +10,15 @@ DSHM 里的插件市场是 dshmarket（上游 `dsh-market/dsh-market`）。从 *
 
 本仓库只维护这个附加目录（`plugins.json`）、一个 `policy.json` 模板和离线校验脚本，**不替换 dshmarket、不修改它的代码，也不影响公共目录**。
 
-## 当前收录（2）
+在 DSHM 里，宿主启动时会在 `<DSH_HOME>/dsh-market/policy.json` 自动补上 `dshm-exclusive` 附加目录（只在缺失时追加，不覆盖用户已有的 `policy.json` 字段或其他目录），所以装好 dshmarket 后市场里就会自带「DSHM 专属插件」来源，公共目录仍照常显示。其他平台或手动部署时，仍可用下面的方式 A / 方式 B 自行登记。
+
+## 当前收录（3）
 
 | 包名 | 仓库 | 分类 | 版本 | 说明 |
 |---|---|---|---|---|
-| `dsh-official-brand` | [sol5766/origin_dshm](https://github.com/sol5766/origin_dshm) | 主题与外观 `theme` | 1.0.0 | 还原上游 dsh 官方品牌面（品牌标、字标、会话 Hero、标题与页面图标）。**仅限 DSHM** |
+| `dsh-official-brand` | [sol5766/origin_dshm](https://github.com/sol5766/origin_dshm) | 主题与外观 `theme` | 1.0.1 | 还原上游 dsh 官方品牌面（品牌标、字标、会话 Hero、标题与页面图标）。**仅限 DSHM** |
 | `dsh-hachimi` | [sol5766/dsh-hachimi](https://github.com/sol5766/dsh-hachimi) | 娱乐 `fun` | 0.1.1 | 桌面猫咪桌宠：跟随 Agent 活动抬爪甩尾，支持 `/hachimi` 命令与工具互动；复用 DSHM 桌宠透明浮窗通道 |
+| `dshm-pet` | [sol5766/dshm-pet](https://github.com/sol5766/dshm-pet) | 娱乐 `fun` | 0.4.14-dshm.1 | 基于 dsh-pet 的 DSHM 专属桌宠，适配原生浮窗与 DSH 页面，切显示位置无需重启。**安装前先卸载旧 `dsh-pet`**；仅限 DSHM |
 
 ## 使用方法
 
@@ -24,7 +27,27 @@ DSHM 里的插件市场是 dshmarket（上游 `dsh-market/dsh-market`）。从 *
 - **dshmarket ≥ 1.78.0**。更早的版本没有「附加插件目录」功能：先在 DSHM 的插件市场里把 dshmarket 更新到最新（或安装 `dshmarket@latest`），再添加本目录。
 - 不要求关闭公共目录；两者可以同时存在。
 
-### 方式 A：在 dshmarket 设置里添加（推荐）
+### 方式 0：DSHM 宿主自动登记（推荐，装好 dshmarket 即生效）
+
+DSHM 启动时自动创建或合并 `<DSH_HOME>/dsh-market/policy.json`，追加如下目录：
+
+```json
+{
+  "catalogs": [
+    {
+      "id": "dshm-exclusive",
+      "label": { "zh": "DSHM 专属插件", "en": "DSHM Exclusive" },
+      "url": "https://cdn.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json"
+    }
+  ]
+}
+```
+
+- 已有合法 `policy.json` 时只追加缺失条目，原有字段和其他目录保留；文件损坏时不覆盖。
+- 显式设置了 `DSH_MARKET_POLICY` 环境变量（优先级更高）或 `DSHM_MARKET_DEFAULT_CATALOG=off` 时跳过自动登记。
+- 装好 / 更新 dshmarket 后重启 DSHM（或重新打开插件市场）即可看到来源为「DSHM 专属插件」的卡片。
+
+### 方式 A：在 dshmarket 设置里添加（手动，或非 DSHM 宿主）
 
 1. 打开 DSHM 内的插件市场（dshmarket）→ **设置 → 高级 → 插件目录（Plugin catalogs）→ 添加目录**。
 2. 填入目录地址（二选一）：
@@ -34,7 +57,7 @@ DSHM 里的插件市场是 dshmarket（上游 `dsh-market/dsh-market`）。从 *
      `https://raw.githubusercontent.com/sol5766/dshm-market/main/plugins.json`
 3. 保存（市场会先读取一次，确认条目数）。回到发现页即可看到来源为「DSHM 专属插件」的卡片，与公共目录并存；安装后按提示重启 DSHM 生效。
 
-### 方式 B：用 `policy.json` 下发（锁定、适合批量分发）
+### 方式 B：用 `policy.json` 下发（手动、锁定、适合批量分发）
 
 复制 `policy.example.json` 为 `policy.json`，放到 dshmarket 读取的位置（按优先级，第一个存在者生效）：
 
@@ -51,8 +74,9 @@ DSHM 里的插件市场是 dshmarket（上游 `dsh-market/dsh-market`）。从 *
 
 - `github:sol5766/origin_dshm`
 - `github:sol5766/dsh-hachimi`
+- `github:sol5766/dshm-pet`（安装前先卸载旧 `dsh-pet`，避免 `/dsh-pet-7340` 与 `/dsh-pet-native` 路由冲突）
 
-说明：`origin_dshm` 现为**一仓一插件、仓库根目录即包**（tag `dsh-official-brand-v1.0.0` 与当前 `main` 同一 commit）；旧文档里带 `&path:/plugins-external/dsh-official-brand` 的 spec 属于旧 monorepo 布局，现行安装不要带 `&path:`。
+说明：`origin_dshm` 现为**一仓一插件、仓库根目录即包**（当前 `main` 为 1.0.1，补上了 `dsh.bundle` 声明；旧 tag `dsh-official-brand-v1.0.0` 是 1.0.0，不要用该 tag 安装）。旧文档里带 `&path:/plugins-external/dsh-official-brand` 的 spec 属于旧 monorepo 布局，现行安装不要带 `&path:`。
 
 ## 收录标准
 
