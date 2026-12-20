@@ -56,7 +56,7 @@
         "en": "A DSHM-exclusive desktop pet based on dsh-pet: out-of-the-box support for DSHM's native pet window and the DSH page, with no restart needed when switching display targets. Uninstall the old dsh-pet plugin first; DSHM only."
       },
       "npm": null,
-      "version": "0.4.14-dshm.1",
+      "version": "0.4.14-dshm.2",
       "install": "dsh plugin --profile web add github:sol5766/dshm-pet",
       "added": "2026-12-18"
     }

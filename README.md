@@ -18,7 +18,7 @@ DSHM 里的插件市场是 dshmarket（上游 `dsh-market/dsh-market`）。从 *
 |---|---|---|---|---|
 | `dsh-official-brand` | [sol5766/origin_dshm](https://github.com/sol5766/origin_dshm) | 主题与外观 `theme` | 1.0.1 | 还原上游 dsh 官方品牌面（品牌标、字标、会话 Hero、标题与页面图标）。**仅限 DSHM** |
 | `dsh-hachimi` | [sol5766/dsh-hachimi](https://github.com/sol5766/dsh-hachimi) | 娱乐 `fun` | 0.1.1 | 桌面猫咪桌宠：跟随 Agent 活动抬爪甩尾，支持 `/hachimi` 命令与工具互动；复用 DSHM 桌宠透明浮窗通道 |
-| `dshm-pet` | [sol5766/dshm-pet](https://github.com/sol5766/dshm-pet) | 娱乐 `fun` | 0.4.14-dshm.1 | 基于 dsh-pet 的 DSHM 专属桌宠，适配原生浮窗与 DSH 页面，切显示位置无需重启。**安装前先卸载旧 `dsh-pet`**；仅限 DSHM |
+| `dshm-pet` | [sol5766/dshm-pet](https://github.com/sol5766/dshm-pet) | 娱乐 `fun` | 0.4.14-dshm.2 | 基于 dsh-pet 的 DSHM 专属桌宠，适配原生浮窗与 DSH 页面，切显示位置无需重启。**安装前先卸载旧 `dsh-pet`**；仅限 DSHM |
 
 ## 使用方法
 
@@ -37,21 +37,36 @@ DSHM 启动时自动创建或合并 `<DSH_HOME>/dsh-market/policy.json`，追加
     {
       "id": "dshm-exclusive",
       "label": { "zh": "DSHM 专属插件", "en": "DSHM Exclusive" },
-      "url": "https://cdn.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json"
+      "file": "<DSH_HOME>/dsh-market/catalogs/dshm-exclusive.json"
     }
   ]
 }
 ```
 
+**为什么是本地文件、不是远端 URL（2026-12-19 真机证据）**：原先条目直接指向
+`cdn.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json`。真机上该主机时通时断
+——同一时刻连打 4 次只有 1 次 200，其余 `read ECONNRESET`，市场日志因此留下
+`catalog source "dshm-exclusive" … could not be read — network: read ECONNRESET`，
+界面表现为「DSHM 专属插件」整个目录读不出来。所以宿主把目录**落到磁盘**：
+dshmarket 读绝对路径 `file:`（1.88 起支持，且与 `url` 二选一），不受网络抖动影响。
+
+- `<DSH_HOME>/dsh-market/catalogs/dshm-exclusive.json` 是本目录的一份本地副本：
+  全新安装用随包快照兜底，宿主启动后 1.5s 在后台依次尝试
+  `gcore.jsdelivr.net` → `raw.githubusercontent.com` → `cdn.jsdelivr.net` →
+  `testingcf.jsdelivr.net`，第一个成功即原子替换；全挂时保留上一次好副本。
+- 目录文件损坏会被随包快照重建；`DSHM_MARKET_CATALOG_REFRESH=off` 可关掉后台刷新（离线门禁用）。
 - 已有合法 `policy.json` 时只追加缺失条目，原有字段和其他目录保留；文件损坏时不覆盖。
+- 旧版本写下的远端 `url` 条目（同 `id` 或同 `url`）会**就地迁移**成 `file` 条目，不会出现两份目录。
 - 显式设置了 `DSH_MARKET_POLICY` 环境变量（优先级更高）或 `DSHM_MARKET_DEFAULT_CATALOG=off` 时跳过自动登记。
-- 装好 / 更新 dshmarket 后重启 DSHM（或重新打开插件市场）即可看到来源为「DSHM 专属插件」的卡片。
+- 装好 / 更新 dshmarket 后重新打开插件市场即可看到来源为「DSHM 专属插件」的卡片；改 policy 后无需重启 DSHM。
 
 ### 方式 A：在 dshmarket 设置里添加（手动，或非 DSHM 宿主）
 
 1. 打开 DSHM 内的插件市场（dshmarket）→ **设置 → 高级 → 插件目录（Plugin catalogs）→ 添加目录**。
 2. 填入目录地址（二选一）：
-   - **jsDelivr（国内推荐）**
+   - **jsDelivr Gcore（国内推荐，实测最稳）**
+     `https://gcore.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json`
+   - **jsDelivr 主站**（真机偶发 `ECONNRESET`，可作备选）
      `https://cdn.jsdelivr.net/gh/sol5766/dshm-market@main/plugins.json`
    - **GitHub Raw**
      `https://raw.githubusercontent.com/sol5766/dshm-market/main/plugins.json`
