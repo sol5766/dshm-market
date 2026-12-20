@@ -52,8 +52,10 @@ dshmarket 读绝对路径 `file:`（1.88 起支持，且与 `url` 二选一）�
 
 - `<DSH_HOME>/dsh-market/catalogs/dshm-exclusive.json` 是本目录的一份本地副本：
   全新安装用随包快照兜底，宿主启动后 1.5s 在后台依次尝试
-  `gcore.jsdelivr.net` → `raw.githubusercontent.com` → `cdn.jsdelivr.net` →
-  `testingcf.jsdelivr.net`，第一个成功即原子替换；全挂时保留上一次好副本。
+  `raw.githubusercontent.com` → `cdn.jsdelivr.net` → `testingcf.jsdelivr.net` →
+  `gcore.jsdelivr.net`，第一个成功即原子替换；全挂时保留上一次好副本。
+  Raw 排第一是因为 jsDelivr 的 `@main` 地址有独立 CDN 缓存：实测推送后
+  `gcore.jsdelivr.net` 仍回旧版本，连 purge 也清不掉，放在前面会把目录写回旧版。
 - 目录文件损坏会被随包快照重建；`DSHM_MARKET_CATALOG_REFRESH=off` 可关掉后台刷新（离线门禁用）。
 - 已有合法 `policy.json` 时只追加缺失条目，原有字段和其他目录保留；文件损坏时不覆盖。
 - 旧版本写下的远端 `url` 条目（同 `id` 或同 `url`）会**就地迁移**成 `file` 条目，不会出现两份目录。
@@ -143,6 +145,6 @@ LICENSE
 
 ## 说明
 
-- **缓存**：jsDelivr 的 `@main` 分支地址有缓存延迟（分钟到小时级），条目更新后急用可临时改用 GitHub Raw 地址；`raw.githubusercontent.com` 在部分网络下不可达，所以模板默认用 jsDelivr。
+- **缓存**：jsDelivr 的 `@main` 分支地址有缓存延迟（分钟到小时级），且各入口不保证同步；DSHM 宿主的后台刷新已把 GitHub Raw 放在首位。第三方模板如需更快更新可优先用 Raw；`raw.githubusercontent.com` 在部分网络下不可达时再退回 jsDelivr。
 - **免责**：本仓库只提供索引与安装地址，不托管插件代码；插件由各自仓库作者提供并自行维护，安装前请阅读对应仓库的 README 与许可。
 - **来源与许可**：本仓库历史 fork 自 [dsh-market/dsh-market](https://github.com/dsh-market/dsh-market)（MIT，Copyright (c) 2026 fkysly and dsh-market contributors），现重构为纯目录数据仓库，不再包含 dshmarket 源码；`plugins.json` 的私有目录格式沿用 dshmarket 的 `catalogs` 约定，`LICENSE` 保留原许可与版权声明。
